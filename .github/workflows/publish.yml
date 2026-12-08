@@ -1,0 +1,28 @@
+name: Publish to npm
+
+# Publishes the version in package.json to npm. Start it from the Actions
+# tab ("Run workflow") after bumping the version.
+#
+# Uses npm Trusted Publishing (no token): on npmjs.com, the package's
+# Settings > Trusted Publisher points to this repository and this file.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          # Node 24 ships npm 11, which Trusted Publishing needs.
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm publish

@@ -62,6 +62,10 @@ npm test    # runs against a temporary git config, never yours
 npm run lint
 ```
 
+## Publishing
+
+Bump `version` in `package.json`, merge, then run **Actions → Publish to npm → Run workflow**. It uses npm Trusted Publishing, so no token is stored: the package's settings on npmjs.com point to `.github/workflows/publish.yml` in this repository.
+
 ## License
 
 [MIT](LICENSE)
